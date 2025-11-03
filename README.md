@@ -251,3 +251,175 @@ Use responsibly. Refer to [LICENSE](LICENSE) for more details.
 ## License
 
 Vinifera is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for the full license text.
+
+## Repository File Structure
+
+Below is a comprehensive listing of all files in the Vinifera repository:
+
+```
+.
+├── Dockerfile
+├── Gemfile
+├── Gemfile.lock
+├── LICENSE
+├── README.md
+├── Rakefile
+├── app
+│   ├── channels
+│   │   └── application_cable
+│   │       ├── channel.rb
+│   │       └── connection.rb
+│   ├── controllers
+│   │   ├── application_controller.rb
+│   │   └── concerns
+│   ├── jobs
+│   │   └── application_job.rb
+│   ├── mailers
+│   │   └── application_mailer.rb
+│   ├── models
+│   │   ├── application_record.rb
+│   │   ├── concerns
+│   │   ├── github_event_tracker.rb
+│   │   ├── report.rb
+│   │   ├── stray_report.rb
+│   │   ├── target.rb
+│   │   ├── target_monitor.rb
+│   │   └── target_revision.rb
+│   ├── services
+│   │   ├── github_event_tracker_service.rb
+│   │   ├── github_service
+│   │   │   ├── commit
+│   │   │   │   └── content_processor.rb
+│   │   │   ├── gist
+│   │   │   │   └── monitor.rb
+│   │   │   ├── public_commit_processor.rb
+│   │   │   ├── repo
+│   │   │   │   ├── fork_repo_monitor.rb
+│   │   │   │   ├── monitor.rb
+│   │   │   │   ├── repo_branch_monitor.rb
+│   │   │   │   └── source_repo_monitor.rb
+│   │   │   └── user
+│   │   │       └── monitor.rb
+│   │   ├── model_metrics.rb
+│   │   ├── report_service.rb
+│   │   ├── scan_result_service
+│   │   │   ├── code_scan_result_processor.rb
+│   │   │   ├── file_scan_result_processor.rb
+│   │   │   ├── scan_result_processor.rb
+│   │   │   └── stray_code_scan_result_processor.rb
+│   │   ├── sidekiq_metrics.rb
+│   │   ├── target_revision_service.rb
+│   │   └── target_service.rb
+│   ├── transformers
+│   │   ├── github_event_tracker_transformer.rb
+│   │   ├── target_monitor_transformer.rb
+│   │   └── target_transformer.rb
+│   ├── views
+│   │   └── layouts
+│   │       ├── mailer.html.erb
+│   │       └── mailer.text.erb
+│   └── workers
+│       ├── code_scanner_worker.rb
+│       ├── commit_scanner_worker.rb
+│       ├── notification_worker.rb
+│       ├── pager_duty_notification_worker.rb
+│       ├── stray_code_scanner_worker.rb
+│       ├── target_monitor_install_worker.rb
+│       ├── target_monitor_worker.rb
+│       └── target_revision_monitor_worker.rb
+├── bin
+│   ├── bundle
+│   ├── rails
+│   ├── rake
+│   ├── setup
+│   └── spring
+├── config
+│   ├── application.rb
+│   ├── boot.rb
+│   ├── cable.yml
+│   ├── database.yml
+│   ├── environment.rb
+│   ├── environments
+│   │   ├── development.rb
+│   │   ├── production.rb
+│   │   └── test.rb
+│   ├── gitleaks_rules.toml
+│   ├── initializers
+│   │   ├── application_controller_renderer.rb
+│   │   ├── backtrace_silencers.rb
+│   │   ├── cors.rb
+│   │   ├── docker_init.rb
+│   │   ├── filter_parameter_logging.rb
+│   │   ├── inflections.rb
+│   │   ├── mime_types.rb
+│   │   ├── redis.rb
+│   │   ├── sidekiq.rb
+│   │   ├── statsd.rb
+│   │   └── wrap_parameters.rb
+│   ├── locales
+│   │   └── en.yml
+│   ├── puma.rb
+│   ├── routes.rb
+│   ├── schedule.rb
+│   ├── sidekiq.yml
+│   ├── spring.rb
+│   └── storage.yml
+├── config.ru
+├── db
+│   ├── migrate
+│   │   ├── 20191231092431_create_targets.rb
+│   │   ├── 20191231092728_create_target_monitors.rb
+│   │   ├── 20191231093108_create_reports.rb
+│   │   ├── 20200103072607_add_slug_to_target.rb
+│   │   ├── 20200106101559_target_monitor_unique_monitor_id.rb
+│   │   ├── 20200114121257_create_target_revisions.rb
+│   │   ├── 20200803103732_create_github_event_trackers.rb
+│   │   └── 20210111085126_create_stray_reports.rb
+│   ├── schema.rb
+│   └── seeds.rb
+├── docker-compose.yml
+├── docs
+│   └── img
+│       ├── pager_duty_incident.png
+│       ├── pager_duty_service.png
+│       ├── stats.png
+│       ├── vinifera.png
+│       └── workflow.png
+├── lib
+│   ├── code_scanner.rb
+│   ├── data_dog_helper.rb
+│   ├── github.rb
+│   ├── pager_duty_client.rb
+│   ├── slack_notifier.rb
+│   ├── slack_webhook_api.rb
+│   ├── tasks
+│   │   ├── every_minute.rake
+│   │   └── periodic_syncs.rake
+│   └── utilities
+│       ├── provider
+│       │   ├── github_user_activity_syncer.rb
+│       │   ├── github_user_gist_syncer.rb
+│       │   ├── github_user_repo_syncer.rb
+│       │   └── github_user_syncer.rb
+│       └── target_monitor_installer.rb
+├── log
+├── public
+│   └── robots.txt
+├── sample-deploy.sh
+├── sidekiq_docker_boot.sh
+├── test
+│   ├── channels
+│   │   └── application_cable
+│   │       └── connection_test.rb
+│   ├── controllers
+│   ├── fixtures
+│   │   └── files
+│   ├── integration
+│   ├── mailers
+│   ├── models
+│   └── test_helper.rb
+└── throttlers
+    ├── base_throttler.rb
+    ├── code_scan_throttler.rb
+    └── target_monitor_throttler.rb
+```
