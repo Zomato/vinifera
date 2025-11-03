@@ -1,6 +1,55 @@
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # ============================================================================
+  # PRODUCTION ENVIRONMENT VARIABLES
+  # ============================================================================
+  # The following environment variables are required/used in production:
+  #
+  # Database Configuration:
+  #   VINIFERA_DATABASE_HOST        - Database host (default: localhost)
+  #   VINIFERA_DATABASE_USER        - Database username (default: postgres)
+  #   VINIFERA_DATABASE_PASSWORD    - Database password (default: '')
+  #   RAILS_MAX_THREADS             - Max database connection pool size (default: 5)
+  #
+  # Redis Configuration:
+  #   REDIS_URL                     - Redis URL for general use (default: redis://localhost:6379/1)
+  #   SIDEKIQ_REDIS_URL            - Redis URL for Sidekiq (default: redis://localhost:6379/2)
+  #
+  # Rails Configuration:
+  #   RAILS_ENV                     - Rails environment (production)
+  #   RAILS_MASTER_KEY             - Master key for credentials
+  #   RAILS_SERVE_STATIC_FILES     - Enable static file serving
+  #   RAILS_LOG_TO_STDOUT          - Log to STDOUT
+  #   RAILS_MIN_THREADS            - Minimum Puma threads (default: RAILS_MAX_THREADS)
+  #
+  # Server Configuration:
+  #   PORT                          - Application port (default: 3000)
+  #   PIDFILE                       - PID file location (default: tmp/pids/server.pid)
+  #   WEB_CONCURRENCY              - Number of Puma workers (default: 2)
+  #
+  # GitHub Integration:
+  #   GITHUB_ACCESS_TOKEN          - GitHub API access token
+  #   VINIFERA_ORG_NAME            - GitHub organization name to monitor
+  #   VINIFERA_SYNC_USER_ACTIVITY  - Enable user activity syncing (boolean)
+  #   VINIFERA_ENABLE_FORK_SCANNING - Enable fork scanning (boolean)
+  #   VINIFERA_ENABLE_BIG_FORK_SCANNING - Enable scanning of large forks (boolean)
+  #
+  # Slack Notifications:
+  #   SLACK_UPDATES_GROUP_URL      - Slack webhook for general updates
+  #   SLACK_TARGETS_GROUP_URL      - Slack webhook for target notifications
+  #   SLACK_USER_TRACKING_GROUP_URL - Slack webhook for user tracking
+  #   SLACK_VINIFERA_VIOLATION_GROUP_URL - Slack webhook for violations
+  #   SLACK_ERROR_GROUP_URL        - Slack webhook for errors
+  #
+  # PagerDuty Integration:
+  #   ENABLE_PAGER_DUTY_TRIGGER    - Enable PagerDuty notifications (boolean)
+  #   DEFAULT_PD_INTEGRATION_KEY   - Default PagerDuty integration key
+  #
+  # Docker Configuration:
+  #   DOCKER_CLIENT_CERT_PATH      - Path to Docker client certificates
+  # ============================================================================
+
   # Code is not reloaded between requests.
   config.cache_classes = true
 
