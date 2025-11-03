@@ -1,3 +1,4 @@
+*
 # Vinifera - Monitor Internal Leaks on Github
 
 #### Github Monitoring Tool :robot:
