@@ -103,3 +103,6 @@ yarn-debug.log*
 .yarn-integrity
 
 .DS_Store
+
+# Ignore GitHub App ID extraction output
+output.md
