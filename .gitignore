@@ -103,3 +103,7 @@ yarn-debug.log*
 .yarn-integrity
 
 .DS_Store
+
+# Ignore AppConfig script output (may contain sensitive data)
+output.md
+appconfig_fetch.log
