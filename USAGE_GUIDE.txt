@@ -1,0 +1,172 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    AWS AppConfig Fetcher - Usage Guide                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📦 WHAT WAS CREATED:
+
+  ✅ fetch_appconfig.sh              - Main executable script (11KB, 319 lines)
+  ✅ README_APPCONFIG_SCRIPT.md      - Detailed documentation (5.9KB)
+  ✅ QUICK_START_APPCONFIG.md        - Quick reference guide (2.5KB)
+  ✅ IMPLEMENTATION_SUMMARY.md       - Implementation details (8.3KB)
+  ✅ output.md.example               - Example output format (748 bytes)
+  ✅ .gitignore                      - Updated to ignore output.md
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                             QUICK START                                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🚀 SIMPLE USAGE (In ECS Task):
+
+    ./fetch_appconfig.sh
+
+    The script will:
+    1. Auto-detect ECS metadata endpoint
+    2. Fetch AWS credentials from task role
+    3. Connect to AWS AppConfig
+    4. Extract upstreams.resourceMap
+    5. Generate output.md
+
+🔧 WITH CUSTOM SETTINGS:
+
+    export APPCONFIG_APPLICATION_ID="your-app"
+    export APPCONFIG_ENVIRONMENT="production"
+    export APPCONFIG_CONFIGURATION_PROFILE="config"
+    ./fetch_appconfig.sh
+
+💻 LOCAL TESTING (Outside ECS):
+
+    export AWS_ACCESS_KEY_ID="your-key"
+    export AWS_SECRET_ACCESS_KEY="your-secret"
+    export AWS_REGION="ap-south-1"
+    ./fetch_appconfig.sh
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          WHAT THE SCRIPT DOES                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+1️⃣  Detects if running in ECS or uses environment credentials
+2️⃣  Fetches AWS credentials from ECS task metadata endpoint (v3 or v4)
+3️⃣  Tests credentials by calling AWS AppConfig API
+4️⃣  Retrieves the configuration from specified AppConfig profile
+5️⃣  Extracts the upstreams.resourceMap key using jq or grep/sed
+6️⃣  Generates a formatted output.md file with all details
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                             OUTPUT FILE                                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+The script creates output.md containing:
+
+  ✅ Operation status (success/failure)
+  🔑 Credentials source (task_metadata or environment)
+  📍 AWS region used
+  🎯 AppConfig details (app/env/profile)
+  📦 Extracted upstreams.resourceMap data
+  ⏰ Timestamp
+
+Example:
+  # AppConfig Fetch Results
+  
+  ## Status
+  ✅ Successfully retrieved AppConfig configuration
+  
+  ## Upstreams Resource Map
+  ```json
+  {
+    "auth-service": "http://auth-service.internal:8080",
+    "payment-gateway": "http://payment-gateway.internal:8080"
+  }
+  ```
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                           PREREQUISITES                                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+REQUIRED:
+  ✅ Bash shell
+  ✅ AWS CLI (aws command)
+  ✅ curl
+  ✅ Running in ECS with task role OR AWS credentials in environment
+
+OPTIONAL:
+  ⭐ jq (for better JSON parsing, but not required)
+
+IAM PERMISSIONS NEEDED:
+  - appconfig:GetConfiguration
+  - appconfig:ListApplications
+  - appconfigdata:StartConfigurationSession
+  - appconfigdata:GetLatestConfiguration
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         COMMON SCENARIOS                                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📋 View output after running:
+   ./fetch_appconfig.sh && cat output.md
+
+📋 Run with logging:
+   ./fetch_appconfig.sh 2>&1 | tee appconfig_fetch.log
+
+📋 Run in background:
+   nohup ./fetch_appconfig.sh > appconfig.log 2>&1 &
+
+📋 Check if AWS CLI is available:
+   aws --version
+
+📋 Test your credentials:
+   aws sts get-caller-identity
+
+📋 List AppConfig applications:
+   aws appconfig list-applications --region ap-south-1
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                        TROUBLESHOOTING                                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+❌ "ECS metadata not found"
+   → Set AWS credentials in environment variables
+
+❌ "AWS CLI not found"
+   → Install AWS CLI v2
+
+❌ "Access denied to AppConfig"
+   → Check IAM permissions on task role
+
+❌ "Application not found"
+   → Verify APPCONFIG_APPLICATION_ID value
+
+❌ "upstreams.resourceMap not found"
+   → Check the full configuration in output.md
+   → Verify correct configuration profile is being used
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                      DOCUMENTATION FILES                                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📖 For detailed docs:        README_APPCONFIG_SCRIPT.md
+📖 For quick reference:       QUICK_START_APPCONFIG.md
+📖 For implementation info:   IMPLEMENTATION_SUMMARY.md
+📖 For example output:        output.md.example
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                         SECURITY NOTES                                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🔒 Credentials are never logged or saved to disk
+🔒 output.md is automatically added to .gitignore
+🔒 Only masked access key prefix is shown in output
+🔒 Treat output.md as confidential (may contain service endpoints)
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                            READY TO USE!                                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Run the script now:
+  ./fetch_appconfig.sh
+
+Then view the results:
+  cat output.md
+
+For more help:
+  cat README_APPCONFIG_SCRIPT.md
+
